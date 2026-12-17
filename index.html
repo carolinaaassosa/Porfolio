@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carolina Sosa — Diseño Gráfico &amp; UX/UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-photo: url("https://images.pexels.com/photos/15669342/pexels-photo-15669342.jpeg?auto=compress&cs=tinysrgb&w=1600");
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.74);
+      --ink: #151c13;
+      --muted: #3f4b3b;
+      --line: rgba(21, 28, 19, 0.14);
+      --forest: #2d4822;
+      --forest-dark: #1b2e13;
+      --forest-mid: #3a5b2b;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --max-w: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      background-color: #3a4e32;
+      background-image:
+        linear-gradient(180deg, rgba(226, 234, 218, 0.42) 0%, rgba(210, 222, 198, 0.52) 100%),
+        var(--bg-photo);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* Barra superior fija con navegación y buscador */
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      position: sticky;
+      top: 14px;
+      z-index: 30;
+      box-shadow: 0 12px 32px rgba(20, 28, 17, 0.12);
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      cursor: pointer;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .search-box {
+      width: 215px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #ffffff;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 300px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 16px 36px rgba(21, 28, 19, 0.18);
+      display: none;
+      z-index: 40;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-item {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .search-item:hover {
+      background: rgba(45, 72, 34, 0.09);
+    }
+
+    .search-item strong {
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    .search-item span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: rgba(45, 72, 34, 0.12);
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--forest-dark);
+      color: #ffffff;
+      border: 1px solid var(--forest-dark);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-outline.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Movimiento editorial fluido: cinta continua (marquee) inspirada en Idyllic Itineraries */
+    .marquee-wrap {
+      margin-top: 26px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.46);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 14px 0;
+      border-radius: var(--radius-pill);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 32px;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-track span {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--forest-dark);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .marquee-track span::after {
+      content: "•";
+      opacity: 0.45;
+      font-size: 0.85rem;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Aparición suave al scrollear */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Formulario de mensaje directo en Contacto */
+    .direct-msg-card {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f8faf6;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .form-field:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #ffffff;
+    }
+
+    textarea.form-field {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .glass-hero {
+      margin-top: 22px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 40px 38px;
+      box-shadow: 0 22px 54px rgba(18, 26, 15, 0.16);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-photo-wrap {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 14px 32px rgba(21, 28, 19, 0.14);
+      aspect-ratio: 4 / 3;
+      background: #dce5d5;
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .visual-strip {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .visual-tile {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 28px rgba(18, 26, 15, 0.12);
+      background: #cfd9c7;
+    }
+
+    .visual-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .visual-tile:hover img {
+      transform: scale(1.04);
+    }
+
+    .visual-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Miniaturas visuales dentro de las carpetas de proyectos */
+    .folder-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9.2;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .thumb-salud {
+      background: linear-gradient(135deg, #d7e2d1 0%, #c1d0ba 100%);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .thumb-salud-side {
+      background: #1c3114;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .thumb-salud-side i {
+      display: block;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .thumb-salud-side i:nth-child(2) { width: 78%; }
+    .thumb-salud-side i:nth-child(3) { width: 60%; }
+
+    .thumb-salud-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .thumb-salud-bar {
+      height: 8px;
+      width: 68%;
+      border-radius: 99px;
+      background: #2f4b23;
+      margin-bottom: 2px;
+    }
+
+    .thumb-salud-row {
+      height: 20px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .thumb-invite {
+      background: linear-gradient(135deg, #c9c0ad 0%, #dfd5c2 100%);
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .pass-card {
+      width: 44%;
+      height: 86%;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .pass-card.dark {
+      background: #1b2f17;
+      color: #f3f5f0;
+      transform: rotate(-4deg);
+    }
+
+    .pass-card.light {
+      background: #f5f3ec;
+      color: #2b3328;
+      transform: rotate(3deg);
+    }
+
+    .pass-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      opacity: 0.7;
+      margin: 0 auto;
+    }
+
+    .thumb-behance {
+      background: linear-gradient(135deg, #f3f4ef 0%, #e4e6dd 100%);
+      padding: 18px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .be-badge {
+      background: #192b13;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: -0.02em;
+    }
+
+    .thumb-behance strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #151c13;
+      letter-spacing: -0.02em;
+    }
+
+    .thumb-behance span {
+      font-size: 0.74rem;
+      color: #4b5546;
+    }
+
+    .hero-subtitle {
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+    }
+
+    .hero-copy {
+      margin-top: 14px;
+      font-size: 0.98rem;
+      color: var(--ink);
+      opacity: 0.9;
+      max-width: 68ch;
+    }
+
+    .hero-meta-strip {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      font-size: 0.86rem;
+    }
+
+    .hero-meta-strip strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .hero-meta-strip span {
+      color: var(--muted);
+    }
+
+    .band {
+      margin-top: 28px;
+    }
+
+    .band-header {
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      display: inline-block;
+    }
+
+    .band-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--forest-dark);
+    }
+
+    .band-title {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .folder-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .folder-tab {
+      width: 44%;
+      min-width: 110px;
+      height: 16px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .folder-body {
+      flex: 1;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: 0 22px 22px 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 16px 38px rgba(18, 26, 15, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .folder-body:hover {
+      transform: translateY(-2px);
+      background: var(--glass-strong);
+    }
+
+    .folder-pill {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--forest-dark);
+    }
+
+    .folder-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 10px;
+    }
+
+    .folder-desc {
+      font-size: 0.89rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .system-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .system-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 14px 34px rgba(18, 26, 15, 0.12);
+    }
+
+    .system-card.dark {
+      background: rgba(27, 46, 19, 0.84);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .system-card.dark p {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .sys-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .system-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .system-card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .editorial-essay {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 32px 34px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: start;
+      box-shadow: 0 18px 44px rgba(18, 26, 15, 0.14);
+    }
+
+    .essay-col p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .essay-col p strong {
+      color: var(--ink);
+    }
+
+    .case-ledger {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ledger-row {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ledger-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .ledger-row strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .ledger-row span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .social-banner {
+      margin-top: 32px;
+      background: rgba(27, 46, 19, 0.86);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 20px 48px rgba(15, 24, 12, 0.22);
+    }
+
+    .social-banner p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 4px;
+      max-width: 48ch;
+    }
+
+    .social-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-chip {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease;
+    }
+
+    .social-chip:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .folder-view-shell {
+      margin-top: 22px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 30px 34px;
+      box-shadow: 0 18px 44px rgba(18, 26, 15, 0.15);
+    }
+
+    .folder-view-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .folder-view-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-top: 6px;
+    }
+
+    .criteria-box {
+      background: rgba(45, 72, 34, 0.1);
+      border-left: 4px solid var(--forest);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .resource-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .resource-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: #eef2ea;
+      color: var(--muted);
+    }
+
+    .resource-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .resource-contact {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--forest-dark);
+    }
+
+    .invite-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .invite-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .video-slot {
+      background: rgba(45, 72, 34, 0.08);
+      border: 1.5px dashed rgba(45, 72, 34, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .case-study-strip {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .study-pill-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+
+    .study-pill-card strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .study-pill-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--glass-border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2f7d32;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 22px;
+    }
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      border-left: 2px solid var(--forest);
+      padding-left: 14px;
+    }
+
+    .timeline-role {
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .timeline-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 3px;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chip {
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: #eef2ea;
+      color: var(--ink);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-card span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .email-studio-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .email-preview-card {
+      background: rgba(238, 243, 232, 0.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .email-frame {
+      background: #ffffff;
+      border: 1px solid rgba(21, 28, 19, 0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(21, 28, 19, 0.08);
+    }
+
+    .email-banner-top {
+      background: linear-gradient(145deg, #1b2e13 0%, #2d4822 60%, #4b6d39 100%);
+      color: #ffffff;
+      padding: 22px 24px;
+    }
+
+    .email-banner-top .em-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #cfe0c2;
+    }
+
+    .email-banner-top h4 {
+      margin-top: 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .email-body-box {
+      padding: 22px 24px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .email-glass-note {
+      margin: 14px 0;
+      background: #f3f6ef;
+      border-left: 3px solid var(--forest);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .email-footer-bar {
+      background: #1b2e13;
+      color: #ffffff;
+      padding: 14px 24px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .email-code-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .email-code-area {
+      width: 100%;
+      min-height: 230px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f7f9f5;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      padding: 12px;
+      resize: vertical;
+    }
+
+    @media (max-width: 900px) {
+      .hero-layout,
+      .visual-strip,
+      .hero-meta-strip,
+      .folders-grid,
+      .system-grid,
+      .editorial-essay,
+      .directory-grid,
+      .invite-grid,
+      .about-grid,
+      .contact-grid,
+      .case-study-strip,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header.topbar,
+      .social-banner,
+      .btn-outline,
+      .btn-primary {
+        display: none !important;
+      }
+      .folder-view-shell {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <button type="button" class="brand-btn" data-open-view="home">Inicio</button>
+      <div class="nav-right">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" class="search-box" placeholder="Buscar..." aria-label="Buscar" autocomplete="off" />
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <button type="button" class="nav-btn active" data-open-view="home">Proyectos</button>
+        <button type="button" class="nav-btn" data-open-view="about">Sobre mí</button>
+        <button type="button" class="btn-primary" data-open-view="contact">Contacto</button>
+      </div>
+    </header>
+
+    <main id="view-home" class="view active">
+      <section class="glass-hero">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Abierta a nuevas oportunidades · Montevideo
+        </div>
+        <h1 class="hero-name">Carolina Sosa</h1>
+        <div class="hero-subtitle">Diseñadora de Comunicación Visual &amp; UX/UI</div>
+        <p class="hero-copy">
+          Licenciada en Diseño de Comunicación Visual por FADU (Udelar). Trabajo en todo el universo del diseño gráfico, identidad visual, contenido digital, UX/UI y soluciones web, combinando criterio estético con organización y claridad para cada proyecto.
+        </p>
+
+        <div class="hero-meta-strip">
+          <div>
+            <strong>Criterio proyectual</strong>
+            <span>Del concepto y la identidad visual hasta piezas gráficas, digitales o interfaces funcionales.</span>
+          </div>
+          <div>
+            <strong>Herramientas y flujos</strong>
+            <span>Figma, Adobe Creative Cloud, Google Workspace, Apps Script y AppSheet.</span>
+          </div>
+          <div>
+            <strong>Ubicación y base</strong>
+            <span>Cordón, Montevideo · Español nativo, inglés avanzado y portugués básico.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cinta continua editorial -->
+      <div class="marquee-wrap" aria-label="Áreas de trabajo">
+        <div class="marquee-track">
+          <span>Diseño Gráfico</span>
+          <span>Diseño UX/UI</span>
+          <span>Identidad Visual</span>
+          <span>Comunicación Digital</span>
+          <span>Prototipado en Figma</span>
+          <span>Webs Editables</span>
+          <span>Diseño Gráfico</span>
+          <span>Diseño UX/UI</span>
+          <span>Identidad Visual</span>
+          <span>Comunicación Digital</span>
+          <span>Prototipado en Figma</span>
+          <span>Webs Editables</span>
+        </div>
+      </div>
+
+      <!-- Carpetas de proyectos con miniaturas visuales -->
+      <section class="band reveal-on-scroll">
+        <div class="band-header">
+          <div class="band-kicker">Carpetas de proyectos</div>
+          <h2 class="band-title">Explorá cada proyecto en su propia vista</h2>
+        </div>
+
+        <div class="folders-grid">
+          <article class="folder-card">
+            <div class="folder-tab"></div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-thumb thumb-salud" aria-hidden="true">
+                  <div class="thumb-salud-side">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                  </div>
+                  <div class="thumb-salud-main">
+                    <div class="thumb-salud-bar"></div>
+                    <div class="thumb-salud-row"></div>
+                    <div class="thumb-salud-row"></div>
+                    <div class="thumb-salud-row"></div>
+                  </div>
+                </div>
+                <span class="folder-pill">Carpeta 01 · UX/UI</span>
+                <h3 class="folder-title">Salud Mental en Uruguay</h3>
+                <p class="folder-desc">
+                  Relevamiento y directorio accesible de opciones gratuitas, líneas 24h, servicios públicos y asociaciones civiles.
+                </p>
+              </div>
+              <button type="button" class="btn-outline" style="width: fit-content;" data-open-view="salud">Abrir carpeta →</button>
+            </div>
+          </article>
+
+          <article class="folder-card">
+            <div class="folder-tab"></div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-thumb thumb-invite" aria-hidden="true">
+                  <div class="pass-card dark">
+                    <span>Boarding<br />Pass</span>
+                    <div class="pass-circle"></div>
+                    <span style="opacity:0.75;font-size:0.54rem;">Destination</span>
+                  </div>
+                  <div class="pass-card light">
+                    <span>Your<br />Invitation</span>
+                    <div class="pass-circle"></div>
+                    <span style="opacity:0.75;font-size:0.54rem;">Admit One</span>
+                  </div>
+                </div>
+                <span class="folder-pill">Carpeta 02 · Web interactiva</span>
+                <h3 class="folder-title">Invitación Digital Interactiva</h3>
+                <p class="folder-desc">
+                  Experiencia interactiva con cuenta regresiva, sugerencia musical, regalos y confirmación por WhatsApp.
+                </p>
+              </div>
+              <button type="button" class="btn-outline" style="width: fit-content;" data-open-view="invitacion">Abrir carpeta →</button>
+            </div>
+          </article>
+
+          <article class="folder-card">
+            <div class="folder-tab"></div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-thumb thumb-behance" aria-hidden="true">
+                  <div class="be-badge">Bē</div>
+                  <strong>Selección de trabajos</strong>
+                  <span>Ver proyectos publicados</span>
+                </div>
+                <span class="folder-pill">Carpeta 03 · Portfolio externo</span>
+                <h3 class="folder-title">Trabajos en Behance</h3>
+                <p class="folder-desc">
+                  Una selección de proyectos y piezas publicados en mi portfolio. Cada trabajo se presenta según mi participación real.
+                </p>
+              </div>
+              <a href="https://www.behance.net/carolinaassosa" target="_blank" rel="noopener" class="btn-outline" style="width: fit-content;">Abrir Behance ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="band reveal-on-scroll">
+        <div class="editorial-essay">
+          <div class="essay-col">
+            <div class="band-kicker">Contexto y trayectoria</div>
+            <h2 class="band-title">Diseño con criterio operativo y mirada social</h2>
+            <p>
+              Me formé en la <strong>Licenciatura en Diseño de Comunicación Visual (FADU, Udelar)</strong>, con una tesis centrada en <em>«La inteligencia artificial como recurso de diseño de comunicación visual en el marco del activismo social»</em>. Ese recorrido me llevó a pensar el diseño no solo como superficie estética, sino como herramienta para organizar ideas complejas y hacerlas comprensibles.
+            </p>
+            <p>
+              A lo largo de mi experiencia —en <strong>Facultad de Psicología</strong>, <strong>Paprika</strong>, <strong>Uniwork</strong>, proyectos vinculados al <strong>Mercado Modelo</strong>, trabajos reunidos en <strong>Behance</strong> y gestión de emprendimiento propio— combiné producción visual, seguimiento de procesos, catálogo y organización de datos.
+            </p>
+            <p>
+              En el caso de <strong>Salud Mental en Uruguay</strong>, el vínculo con el ámbito de <strong>SAPPA</strong> despertó el interés de mapear qué apoyos gratuitos existen en el país para acercar esa información de manera directa a la ciudadanía.
+            </p>
+          </div>
+
+          <div class="case-ledger">
+            <div class="ledger-row">
+              <strong>Mercado Modelo · Piezas y comunicación territorial</strong>
+              <span>Trabajos visuales enfocados en claridad gráfica, circulación pública y comunicación directa en el entorno del mercado.</span>
+            </div>
+            <div class="ledger-row">
+              <strong>Behance (behance.net/carolinaassosa)</strong>
+              <span>Portfolio con piezas de diseño gráfico, identidad, diagramación y comunicación visual.</span>
+            </div>
+            <div class="ledger-row">
+              <strong>Facultad de Psicología (Udelar) · 2024–2026</strong>
+              <span>Gestión documental, organización de procesos y automatización en Google Workspace.</span>
+            </div>
+            <div class="ledger-row">
+              <strong>Paprika (2023–2024) &amp; Uniwork (2022)</strong>
+              <span>Marketing visual, ordenamiento de catálogo, campañas y piezas multimediales.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section id="view-salud" class="view">
+      <div class="folder-view-shell">
+        <div class="folder-view-top">
+          <div>
+            <span class="folder-pill">Carpeta 01 · UX/UI</span>
+            <h2 class="folder-view-title">Salud mental gratuita en Uruguay</h2>
+          </div>
+          <button type="button" class="btn-outline" data-open-view="home">← Volver a carpetas</button>
+        </div>
+
+        <div class="criteria-box">
+          <strong>Por qué lo armé:</strong> A partir de mi vínculo con SAPPA me interesó conocer qué herramientas y apoyos gratuitos existen en Uruguay para facilitar esa información de forma simple al público (sin incluir servicios restringidos a funcionarios).
+        </div>
+
+        <div class="filter-row" id="catFilters">
+          <button type="button" class="btn-outline active" data-cat="all">Todos</button>
+          <button type="button" class="btn-outline" data-cat="24h">Líneas 24h</button>
+          <button type="button" class="btn-outline" data-cat="publico">Público / Udelar / IM / MIDES</button>
+          <button type="button" class="btn-outline" data-cat="ong">ONG / Asociaciones</button>
+        </div>
+
+        <div class="directory-grid" id="directoryGrid"></div>
+
+        <div class="case-study-strip">
+          <div class="study-pill-card">
+            <strong>01 · Problema detectado</strong>
+            <p>La información sobre atención gratuita en salud mental en Uruguay suele estar dispersa entre organismos o mezclada con prestaciones exclusivas para funcionarios.</p>
+          </div>
+          <div class="study-pill-card">
+            <strong>02 · Decisión UX/UI</strong>
+            <p>Estructurar tarjetas escaneables con filtros por urgencia (24h), red pública y asociaciones civiles para llegar al contacto directo en dos clics.</p>
+          </div>
+          <div class="study-pill-card">
+            <strong>03 · Impacto</strong>
+            <p>Recurso claro, accesible desde móvil y adaptable para sumar nuevas organizaciones verificadas sin recargar la lectura.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-invitacion" class="view">
+      <div class="folder-view-shell">
+        <div class="folder-view-top">
+          <div>
+            <span class="folder-pill">Carpeta 02 · Web Interactiva y Editable</span>
+            <h2 class="folder-view-title">Invitación Digital Interactiva</h2>
+          </div>
+          <button type="button" class="btn-outline" data-open-view="home">← Volver a carpetas</button>
+        </div>
+
+        <div class="invite-grid">
+          <div>
+            <div class="filter-row" id="inviteTabs">
+              <button type="button" class="btn-outline active" data-tab="rsvp">Confirmación por WhatsApp</button>
+              <button type="button" class="btn-outline" data-tab="music">Sugerencia musical</button>
+              <button type="button" class="btn-outline" data-tab="editable">Concepto y web editable</button>
+            </div>
+            <div class="invite-card" id="invitePanel"></div>
+          </div>
+
+          <div class="video-slot">
+            <div style="position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #1c1915;">
+              <iframe
+                src="https://drive.google.com/file/d/1DoUjAaNo7Pxs8cEI8_q275MUnTb297lB/preview"
+                title="Demo Invitación Digital Pasaporte Interactivo"
+                style="width: 100%; height: 100%; border: 0; display: block;"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-strip">
+          <div class="study-pill-card">
+            <strong>01 · Concepto visual</strong>
+            <p>Transformar una invitación tradicional en una experiencia temática de pasaporte con sello interactivo y pase de embarque.</p>
+          </div>
+          <div class="study-pill-card">
+            <strong>02 · Flujo sin fricción</strong>
+            <p>Reemplazar formularios largos por envío directo a WhatsApp, copiado rápido de datos bancarios y registro automático de canciones en Sheets.</p>
+          </div>
+          <div class="study-pill-card">
+            <strong>03 · Escalabilidad</strong>
+            <p>Arquitectura modular editable para reutilizar y adaptar el sistema a distintos eventos en poco tiempo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-about" class="view">
+      <div class="folder-view-shell">
+        <div class="folder-view-top">
+          <div>
+            <span class="folder-pill">Perfil y CV</span>
+            <h2 class="folder-view-title">Sobre mí</h2>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn-primary" id="printCvBtn">Guardar CV en PDF</button>
+            <button type="button" class="btn-outline" data-open-view="home">← Volver a carpetas</button>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3 style="font-size: 1.05rem; font-weight: 800;">Formación y Tesis</h3>
+            <div class="timeline-item">
+              <div class="timeline-meta">Egreso: 2024 · Título: 2025</div>
+              <div class="timeline-role">Licenciada en Diseño de Comunicación Visual — FADU, Udelar</div>
+              <p style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;">
+                Tesis: «La inteligencia artificial como recurso de diseño de comunicación visual en el marco del activismo social».
+              </p>
+            </div>
+
+            <h3 style="font-size: 1.05rem; font-weight: 800; margin-top: 4px;">Herramientas e Idiomas</h3>
+            <div class="skills-wrap">
+              <span class="skill-chip">Figma</span>
+              <span class="skill-chip">Diseño UX/UI</span>
+              <span class="skill-chip">Illustrator, Photoshop &amp; InDesign</span>
+              <span class="skill-chip">Premiere, After Effects &amp; CapCut</span>
+              <span class="skill-chip">Google Workspace (Sheets, Forms, Docs)</span>
+              <span class="skill-chip">Apps Script &amp; AppSheet</span>
+              <span class="skill-chip">Español · Inglés (Avanzado) · Portugués (Básico)</span>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <h3 style="font-size: 1.05rem; font-weight: 800;">Experiencia</h3>
+
+            <div class="timeline-item">
+              <div class="timeline-meta">2024 – 2026</div>
+              <div class="timeline-role">Becaria Administrativa — Facultad de Psicología, Udelar</div>
+              <p style="font-size: 0.85rem; color: var(--muted);">
+                Gestión documental, organización de flujos de trabajo y automatización en Google Workspace.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-meta">2023 – 2024</div>
+              <div class="timeline-role">Asistente de Comunicación Visual y Marketing — Paprika</div>
+              <p style="font-size: 0.85rem; color: var(--muted);">
+                Marketing visual, catálogo, exhibición y campañas promocionales.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-meta">2022</div>
+              <div class="timeline-role">Diseñadora Gráfica y Comunicación — Uniwork</div>
+              <p style="font-size: 0.85rem; color: var(--muted);">
+                Piezas gráficas para redes sociales y soportes institucionales.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-meta">2014 – 2022 · 2018 – 2022</div>
+              <div class="timeline-role">Emprendimiento Personal &amp; Atención Bilingüe (Alorica, Mosca, Librería Pocho)</div>
+              <p style="font-size: 0.85rem; color: var(--muted);">
+                Gestión de pedidos, inventario, contenido y atención al cliente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-contact" class="view">
+      <div class="folder-view-shell">
+        <div class="folder-view-top">
+          <div>
+            <span class="folder-pill">Cordón, Montevideo</span>
+            <h2 class="folder-view-title">Contacto</h2>
+          </div>
+          <button type="button" class="btn-outline" data-open-view="home">← Volver a carpetas</button>
+        </div>
+
+        <div class="contact-grid">
+          <a href="mailto:carolinaassosa@gmail.com" class="contact-card">
+            <span>Correo electrónico</span>
+            carolinaassosa@gmail.com
+          </a>
+          <a href="tel:+59892241515" class="contact-card">
+            <span>Teléfono / WhatsApp</span>
+            +598 92 241 515
+          </a>
+          <a href="https://www.behance.net/carolinaassosa" target="_blank" rel="noopener" class="contact-card">
+            <span>Portfolio gráfico</span>
+            behance.net/carolinaassosa
+          </a>
+          <a href="https://www.linkedin.com/in/carolinaassosa/" target="_blank" rel="noopener" class="contact-card">
+            <span>Perfil profesional</span>
+            linkedin.com/in/carolinaassosa
+          </a>
+        </div>
+
+        <div class="direct-msg-card">
+          <div>
+            <span class="folder-pill">Mensaje directo</span>
+            <h3 style="font-size: 1.08rem; font-weight: 800; margin-top: 6px;">Escribime desde acá</h3>
+            <p style="font-size: 0.85rem; color: var(--muted);">Dejá tu consulta y elegí enviarla por correo o directo por WhatsApp con el mensaje ya armado.</p>
+          </div>
+          <div class="form-grid">
+            <input type="text" id="msgName" class="form-field" placeholder="Tu nombre" />
+            <input type="email" id="msgEmail" class="form-field" placeholder="Tu correo electrónico" />
+          </div>
+          <textarea id="msgBody" class="form-field" placeholder="Contame sobre el proyecto, propuesta o consulta..."></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <button type="button" class="btn-primary" id="sendEmailMsgBtn">Enviar por Email</button>
+            <button type="button" class="btn-outline" id="sendWaMsgBtn">Enviar por WhatsApp</button>
+            <span id="msgFeedback" style="font-size: 0.82rem; font-weight: 600; color: var(--forest-dark);"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="social-banner">
+      <div>
+        <div class="band-kicker" style="color: #cfe0c2;">Redes y contacto directo</div>
+        <h2 style="font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px;">
+          Seguí el trabajo y escribí por proyectos
+        </h2>
+        <p>Cordón, Montevideo · Diseño Gráfico, Diseño UX/UI, arquitectura de información y soluciones digitales.</p>
+      </div>
+      <div class="social-actions">
+        <a href="https://www.behance.net/carolinaassosa" target="_blank" rel="noopener" class="social-chip">Behance ↗</a>
+        <a href="https://www.linkedin.com/in/carolinaassosa/" target="_blank" rel="noopener" class="social-chip">LinkedIn ↗</a>
+        <a href="mailto:carolinaassosa@gmail.com" class="social-chip">Email</a>
+        <a href="tel:+59892241515" class="social-chip">+598 92 241 515</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Directorio de recursos gratuitos de salud mental en Uruguay
+    const mentalResources = [
+      { name: "Línea Vida — Prevención del Suicidio", cat: "24h", tag: "24 h · Nacional", contact: "0800 0767 o *0767 (gratuita)" },
+      { name: "Línea de Apoyo Emocional (ASSE)", cat: "24h", tag: "24 h · Nacional", contact: "0800 1920 (gratuita)" },
+      { name: "Línea Drogas (JND / Portal Amarillo)", cat: "24h", tag: "24 h · Nacional", contact: "*1020 (gratuita)" },
+      { name: "Línea Azul (INAU)", cat: "24h", tag: "24 h · Infancias y adolescencias", contact: "0800 5050 (gratuita)" },
+      { name: "Espacio Contás (IM)", cat: "publico", tag: "Montevideo · Jóvenes 15–20 años", contact: "San José esq. Ejido · contas@imm.gub.uy" },
+      { name: "Ni Silencio Ni Tabú (INJU – MIDES)", cat: "publico", tag: "Nacional · Jóvenes 14–29 años", contact: "Atención psicosocial gratuita en sedes territoriales" },
+      { name: "CRAm (Udelar / MIDES)", cat: "publico", tag: "Montevideo · LGBTI+ y familiares", contact: "Mercedes 1737 · cram@psico.edu.uy" },
+      { name: "Policlínicas IM y Equipos ASSE", cat: "publico", tag: "Red pública territorial", contact: "IM 1950 · ASSE Ciudad de la Costa: 2698 3041" },
+      { name: "[Editable] Organización / Asociación Civil", cat: "ong", tag: "ONG / Asociación", contact: "Completar organización legal y contacto verificado" }
+    ];
+
+    let activeCat = "all";
+
+    // Cambia entre vistas principales y carpetas de proyectos
+    function openView(viewName) {
+      try {
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        const target = document.getElementById(`view-${viewName}`);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          const isProjects = ["home", "salud", "invitacion"].includes(viewName);
+          const match =
+            btn.dataset.openView === viewName ||
+            (btn.dataset.openView === "home" && isProjects);
+          btn.classList.toggle("active", match);
+        });
+
+        const dropdown = document.getElementById("searchResults");
+        if (dropdown) dropdown.classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Error al cambiar de vista:", err);
+      }
+    }
+
+    document.querySelectorAll("[data-open-view]").forEach((el) => {
+      el.addEventListener("click", () => openView(el.dataset.openView));
+    });
+
+    // Renderiza las tarjetas filtrables de salud mental
+    function renderDirectory() {
+      const grid = document.getElementById("directoryGrid");
+      if (!grid) return;
+
+      const items = mentalResources.filter((r) => activeCat === "all" || r.cat === activeCat);
+      grid.innerHTML = items
+        .map(
+          (r) => `
+          <div class="resource-card">
+            <span class="resource-tag">${r.tag}</span>
+            <div class="resource-title">${r.name}</div>
+            <div class="resource-contact">${r.contact}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll("#catFilters .btn-outline").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#catFilters .btn-outline").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderDirectory();
+      });
+    });
+
+    // Buscador rápido de secciones y carpetas
+    const searchIndex = [
+      { title: "Salud Mental en Uruguay", sub: "Carpeta 01 · Líneas 24h, público y ONG", view: "salud" },
+      { title: "Invitación Digital Interactiva", sub: "Carpeta 02 · Pasaporte, RSVP por WhatsApp y música", view: "invitacion" },
+      { title: "Sobre mí", sub: "Formación FADU Udelar, experiencia y herramientas", view: "about" },
+      { title: "Contacto", sub: "Correo, teléfono, Behance y LinkedIn", view: "contact" }
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+
+    if (searchInput && searchResults) {
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.toLowerCase().trim();
+        if (!q) {
+          searchResults.classList.remove("open");
+          return;
+        }
+        const matches = searchIndex.filter(
+          (item) => item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)
+        );
+        searchResults.innerHTML = matches.length
+          ? matches
+              .map(
+                (m) => `
+                <button type="button" class="search-item" data-jump="${m.view}">
+                  <strong>${m.title}</strong>
+                  <span>${m.sub}</span>
+                </button>
+              `
+              )
+              .join("")
+          : `<div class="search-item"><span>Sin coincidencias</span></div>`;
+        searchResults.classList.add("open");
+
+        searchResults.querySelectorAll("[data-jump]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            searchInput.value = "";
+            openView(btn.dataset.jump);
+          });
+        });
+      });
+    }
+
+    // Pestañas informativas de la invitación digital sin simulaciones
+    function renderInvite(tab) {
+      const panel = document.getElementById("invitePanel");
+      if (!panel) return;
+
+      if (tab === "rsvp") {
+        panel.innerHTML = `
+          <strong>Confirmación directa por WhatsApp</strong>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top: 8px;">
+            Flujo pensado para que cada invitado confirme asistencia y acompañantes directamente por WhatsApp en un toque, evitando formularios extensos o pasos innecesarios.
+          </p>
+        `;
+      } else if (tab === "music") {
+        panel.innerHTML = `
+          <strong>Sugerencia musical conectada a planilla</strong>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top: 8px;">
+            Los invitados pueden proponer canciones desde la misma invitación y cada sugerencia queda organizada automáticamente en Google Sheets mediante Google Apps Script.
+          </p>
+        `;
+      } else {
+        panel.innerHTML = `
+          <strong>Narrativa de viaje y estructura web editable</strong>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top: 8px;">
+            Diseñada como un pasaporte que se abre con sello de aprobación y despliega pase de embarque, cuenta regresiva, ubicación en Maps, sugerencia de regalos con botón de copiado, música y confirmación directa. Su estructura permite editar textos, fechas y enlaces fácilmente para cada evento.
+          </p>
+        `;
+      }
+    }
+
+    document.querySelectorAll("#inviteTabs .btn-outline").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#inviteTabs .btn-outline").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderInvite(btn.dataset.tab);
+      });
+    });
+
+    // Plantilla HTML de correo unificada con la estética del portfolio
+    const integratedEmailHtml = `<div style="max-width:600px;margin:0 auto;font-family:'Plus Jakarta Sans',Arial,sans-serif;background:#f4f7f1;border-radius:18px;overflow:hidden;border:1px solid #d5dfd0;">
+  <div style="background:#1b2e13;color:#ffffff;padding:24px;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#cfe0c2;">Carolina Sosa · Diseño Gráfico &amp; UX/UI</div>
+    <h2 style="margin:8px 0 0;font-size:22px;font-weight:800;">Gracias por escribirme</h2>
+  </div>
+  <div style="padding:24px;color:#151c13;font-size:14px;line-height:1.6;">
+    <p style="margin:0 0 12px;">Hola, recibí tu mensaje sobre el proyecto o consulta.</p>
+    <div style="background:#ffffff;border-left:4px solid #2d4822;border-radius:10px;padding:12px 16px;margin:14px 0;color:#3f4b3b;">
+      Trabajo en diseño visual, UX/UI en Figma, arquitectura de información y webs editables desde Montevideo, Uruguay.
+    </div>
+    <p style="margin:0;">Podés ver más trabajos en <a href="https://www.behance.net/carolinaassosa" style="color:#1b2e13;font-weight:700;">Behance</a> o responder directamente a <a href="mailto:carolinaassosa@gmail.com" style="color:#1b2e13;font-weight:700;">carolinaassosa@gmail.com</a>.</p>
+  </div>
+  <div style="background:#2d4822;color:#ffffff;padding:14px 24px;font-size:12px;">
+    Cordón, Montevideo · carolinaassosa@gmail.com · +598 92 241 515
+  </div>
+</div>`;
+
+    function initEmailStudio() {
+      const preview = document.getElementById("emailVisualPreview");
+      const textarea = document.getElementById("emailHtmlCode");
+      const copyBtn = document.getElementById("copyEmailHtmlBtn");
+      const feedback = document.getElementById("copyFeedback");
+
+      if (preview) {
+        preview.innerHTML = `
+          <div class="email-banner-top">
+            <div class="em-kicker">Carolina Sosa · Diseño Gráfico &amp; UX/UI</div>
+            <h4>Gracias por escribirme</h4>
+          </div>
+          <div class="email-body-box">
+            <p>Hola, recibí tu mensaje sobre el proyecto o consulta.</p>
+            <div class="email-glass-note">
+              Trabajo en diseño visual, UX/UI en Figma, arquitectura de información y webs editables desde Montevideo, Uruguay.
+            </div>
+            <p>
+              Podés revisar piezas en <a href="https://www.behance.net/carolinaassosa" target="_blank" rel="noopener" style="color:var(--forest-dark);font-weight:700;">Behance</a> o escribirme a <a href="mailto:carolinaassosa@gmail.com" style="color:var(--forest-dark);font-weight:700;">carolinaassosa@gmail.com</a>.
+            </p>
+          </div>
+          <div class="email-footer-bar">
+            <span>Cordón, Montevideo</span>
+            <span>carolinaassosa@gmail.com · +598 92 241 515</span>
+          </div>
+        `;
+      }
+
+      if (textarea) {
+        textarea.value = integratedEmailHtml;
+      }
+
+      if (copyBtn && textarea) {
+        copyBtn.addEventListener("click", () => {
+          try {
+            textarea.select();
+            document.execCommand("copy");
+            if (feedback) {
+              feedback.textContent = "Código HTML copiado al portapapeles.";
+            }
+          } catch (err) {
+            if (feedback) {
+              feedback.textContent = "Seleccioná el texto y copialo con Ctrl+C / Cmd+C.";
+            }
+          }
+        });
+      }
+    }
+
+    const printCvBtn = document.getElementById("printCvBtn");
+    if (printCvBtn) {
+      printCvBtn.addEventListener("click", () => {
+        try {
+          window.print();
+        } catch (err) {
+          console.error("Error al abrir impresión:", err);
+        }
+      });
+    }
+
+    // Envío rápido de mensaje directo (Email o WhatsApp)
+    function initDirectMessage() {
+      const nameInput = document.getElementById("msgName");
+      const emailInput = document.getElementById("msgEmail");
+      const bodyInput = document.getElementById("msgBody");
+      const emailBtn = document.getElementById("sendEmailMsgBtn");
+      const waBtn = document.getElementById("sendWaMsgBtn");
+      const feedback = document.getElementById("msgFeedback");
+
+      function buildText() {
+        const name = (nameInput?.value || "").trim() || "Hola Carolina";
+        const email = (emailInput?.value || "").trim();
+        const body = (bodyInput?.value || "").trim();
+        if (!body) {
+          if (feedback) feedback.textContent = "Escribí un mensaje antes de enviar.";
+          return null;
+        }
+        return { name, email, body };
+      }
+
+      if (emailBtn) {
+        emailBtn.addEventListener("click", () => {
+          const data = buildText();
+          if (!data) return;
+          const subject = encodeURIComponent(`Contacto desde portfolio — ${data.name}`);
+          const text = encodeURIComponent(`${data.body}\n\n— ${data.name}${data.email ? ` (${data.email})` : ""}`);
+          window.location.href = `mailto:carolinaassosa@gmail.com?subject=${subject}&body=${text}`;
+          if (feedback) feedback.textContent = "Abriendo tu correo listo para enviar.";
+        });
+      }
+
+      if (waBtn) {
+        waBtn.addEventListener("click", () => {
+          const data = buildText();
+          if (!data) return;
+          const text = encodeURIComponent(`Hola Carolina, soy ${data.name}. ${data.body}`);
+          window.open(`https://wa.me/59892241515?text=${text}`, "_blank", "noopener");
+          if (feedback) feedback.textContent = "Abriendo WhatsApp con tu mensaje.";
+        });
+      }
+    }
+
+    // Animaciones suaves de aparición al scrollear
+    function initScrollReveal() {
+      const elements = document.querySelectorAll(".reveal-on-scroll");
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    try {
+      renderDirectory();
+      renderInvite("rsvp");
+      initDirectMessage();
+      initScrollReveal();
+    } catch (error) {
+      console.error("Error al inicializar la vista:", error);
+    }
+  </script>
+</body>
+</html>
